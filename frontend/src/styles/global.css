@@ -1,0 +1,159 @@
+/* RESET */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+  overflow-x: hidden;  /* ✅ only horizontal blocked */
+  overflow-y: auto;    /* ✅ vertical scroll enabled */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 🌌 ROTATING AURA */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, #00f0ff22, transparent 60%);
+  animation: rotateAura 25s linear infinite;
+  z-index: -3;
+}
+
+@keyframes rotateAura {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 🔷 GRID BACKGROUND */
+body::after {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: moveGrid 10s linear infinite;
+  z-index: -2;
+}
+
+@keyframes moveGrid {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(50px); }
+}
+
+/* ⚡ SCANNING LINE EFFECT */
+.scanline {
+  position: fixed;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+  animation: scanMove 4s linear infinite;
+  z-index: -1;
+}
+
+@keyframes scanMove {
+  0% { top: 0%; opacity: 0; }
+  50% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ✨ PARTICLES */
+@keyframes floatParticles {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-100vh); }
+}
+
+/* 🔲 GLASS CARD (ADVANCED) */
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  border-radius: 15px;
+  border: 1px solid rgba(0,255,255,0.2);
+  box-shadow: 0 0 25px rgba(0,255,255,0.2);
+  transition: all 0.4s ease;
+}
+
+.glass:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 0 50px rgba(0,255,255,0.8);
+  transition: all 0.3s ease;
+}
+
+/* 🔵 NEON TEXT */
+.neon {
+  color: #00f0ff;
+  text-shadow: 0 0 12px #00f0ff;
+}
+
+/* INPUT */
+input {
+  transition: all 0.3s;
+}
+
+input:focus {
+  box-shadow: 0 0 15px #00f0ff;
+  transform: scale(1.02);
+}
+
+/* 🚀 BUTTON */
+button {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, #00f0ff, transparent);
+  left: -100%;
+}
+
+button:hover::before {
+  left: 100%;
+  transition: 0.5s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00f0ff;
+}
+
+/* FADE IN */
+.fade-in {
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes rotateOrb {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.typing {
+  overflow: hidden;
+  border-right: 2px solid #00f0ff;
+  white-space: nowrap;
+  animation: typing 2s steps(30, end), blink 0.5s infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}

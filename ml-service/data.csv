@@ -1,0 +1,11 @@
+text,urgency,fear,reward,authority
+"Urgent! Your account will be blocked",1,1,0,1
+"Win $1000 now!!!",1,0,1,0
+"Meeting at 5pm tomorrow",0,0,0,0
+"Your bank manager requires action",0,0,0,1
+"You have been selected for prize",0,0,1,0
+"Click immediately or your account will be suspended",1,1,0,1
+"You won a free iPhone, claim now!",1,0,1,0
+"This is your bank manager, verify your details",0,0,0,1
+"Hello bro, let's meet tomorrow",0,0,0,0
+"Final warning: legal action will be taken",1,1,0,1
